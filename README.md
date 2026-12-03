@@ -96,7 +96,7 @@ logs/2026-08-03_170000_update_alamat.txt
 ## Catatan — Komdat Posyandu
 
 - URL: `https://microsite.kemkes.go.id/med_mci_si12/web/site/login`
-- Script otomatis navigasi ke Kegiatan Posyandu → Edit → iterasi semua posyandu
+- Login, buka Kegiatan Posyandu, dan klik Edit secara manual; setelah table muncul klik OK, lalu script iterasi semua posyandu
 - Skip posyandu yang sudah diisi (tombol UPDATE berwarna hijau)
 - Hanya klik tombol UPDATE yang berwarna abu-abu (belum diisi)
 - Form diisi otomatis:

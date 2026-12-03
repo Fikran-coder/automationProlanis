@@ -34,10 +34,11 @@ def parse_month(month_str: str) -> int:
     return MONTH_MAP[key]
 
 
-def navigate_to_table(page: Page):
-    """Click the Edit button on the Kegiatan Posyandu page."""
-    page.locator("a.btn-success.btn-action[title='Edit']").first.click()
-    page.wait_for_timeout(3000)
+def wait_for_table(page: Page, timeout_ms: int = 60000):
+    """Wait until the posyandu table (opened manually via Edit) has rows."""
+    page.locator("table.table-bordered tbody tr").first.wait_for(
+        state="visible", timeout=timeout_ms)
+    page.wait_for_timeout(1000)
 
 
 def generate_sasaran_data() -> dict:

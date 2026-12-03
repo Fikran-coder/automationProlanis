@@ -15,7 +15,7 @@ from pcare_pendaftaran_peserta import (
 )
 from komdat_automation import (
     KOMDAT_LOGIN_URL,
-    navigate_to_table,
+    wait_for_table,
     run_komdat,
     parse_month,
 )
@@ -564,9 +564,9 @@ class App(ctk.CTk):
                 self.after(0, self._show_komdat_login_dialog)
                 self._login_event.wait()
 
-                # Click Edit button on the Kegiatan Posyandu page
-                self._log("🔄 Klik Edit...")
-                navigate_to_table(page)
+                # Edit is clicked manually by the user; wait for the table to load
+                self._log("⏳ Menunggu table posyandu...")
+                wait_for_table(page)
                 self._log("✅ Table loaded")
 
                 # Run the automation
@@ -761,7 +761,7 @@ class App(ctk.CTk):
 
     def _show_komdat_login_dialog(self):
         messagebox.showinfo("Login Required 🏥",
-                            "Login dulu, lalu buka halaman\n'Kegiatan Posyandu'.\n\nKlik OK setelah sudah di halaman tersebut ✨")
+                            "Login dulu, buka 'Kegiatan Posyandu',\nlalu klik tombol Edit sendiri.\n\nKlik OK setelah table posyandu muncul ✨")
         self._login_event.set()
 
     def _show_review_dialog(self):
